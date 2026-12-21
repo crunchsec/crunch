@@ -24,7 +24,7 @@ crunch \- generate wordlists from a character set
 .SH SYNOPSIS
 crunch <min-len> <max-len> [<charset string>] [options]
 .SH DESCRIPTION
-Crunch can create a wordlist based on criteria you specify.  The outout from crunch can be sent to the screen, file, or to another program.  The required parameters are:
+Crunch can create a wordlist based on criteria you specify.  The output from crunch can be sent to the screen, file, or to another program.  The required parameters are:
 .HP
 min-len
 .br
@@ -46,11 +46,11 @@ Specifies the size of the output file, only works if \-o START is used, i.e.: 60
 .HP
 \-c number
 .br
-Specifies the number of lines to write to output file, only works if \-o START is used, i.e.: 60  The output files will be in the format of starting letter-ending letter for example: ./crunch 1 1 \-f /pentest/password/crunch/charset.lst mixalpha-numeric-all-space \-o START \-c 60 will result in 2 files: a-7.txt and 8-\\ .txt  The reason for the slash in  the second filename is the ending character is space and ls has to escape it to print it.  Yes you will need to put in the \\ when specifying the filename because the last character is a space. 
+Specifies the number of lines to write to output file, only works if \-o START is used, i.e.: 60  The output files will be in the format of starting letter-ending letter for example: ./crunch 1 1 \-f /pentest/password/crunch/charset.lst mixalpha-numeric-all-space \-o START \-c 60 will result in 2 files: a-7.txt and 8-\\ .txt  The reason for the slash in the second filename is the ending character is space and ls has to escape it to print it.  Yes you will need to put in the \\ when specifying the filename because the last character is a space. 
 .HP
 \-d numbersymbol
 .br
-Limits the number of duplicate characters.  \-d 2@ limits the lower case alphabet to output like aab and aac.  aaa would not be generated as that is 3 consecutive letters of a.  The format is number then symbol where number is the maximum number of consecutive characters and symbol is the symbol of the the character set you want to limit i.e. @,%^   See examples 17-19.
+Limits the number of duplicate characters.  \-d 2@ limits the lower case alphabet to output like aab and aac.  aaa would not be generated as that is 3 consecutive letters of a.  The format is number then symbol where number is the maximum number of consecutive characters and symbol is the symbol of the character set you want to limit i.e. @,%^   See examples 17-19.
 .HP
 \-e string
 .br
@@ -72,13 +72,13 @@ Specifies the file to write the output to, eg: wordlist.txt
 .HP
 \-p charset OR \-p word1 word2 ...
 .br
-Tells crunch to generate words that don't have repeating characters.  By default crunch will generate a wordlist size of #of_chars_in_charset ^ max_length.  This option will instead generate #of_chars_in_charset!.  The ! stands for factorial.  For example say the charset is abc and max length is 4..  Crunch will by default generate 3^4 = 81 words.  This option will instead generate 3! = 3x2x1 = 6 words (abc, acb, bac, bca, cab, cba).  THIS MUST BE THE LAST OPTION!  This option CANNOT be used with -s and it ignores min and max length however you must still specify two numbers.
+Tells crunch to generate words that don't have repeating characters.  By default crunch will generate a wordlist size of #of_chars_in_charset ^ max_length.  This option will instead generate #of_chars_in_charset!.  The ! stands for factorial.  For example say the charset is abc and max length is 4.  Crunch will by default generate 3^4 = 81 words.  This option will instead generate 3! = 3x2x1 = 6 words (abc, acb, bac, bca, cab, cba).  THIS MUST BE THE LAST OPTION!  This option CANNOT be used with -s and it ignores min and max length however you must still specify two numbers.
 .HP
 \-q filename.txt
 .br
 Tells crunch to read filename.txt and permute what is read.  This is like the \-p option except it gets the input from filename.txt.
 .HP
-\-r Tells crunch to resume generate words from where it left off.  \-r only works if you use \-o.  You must use the same command as the original command used to generate the words.  The only exception to this is the \-s option.  If your original command used the \-s option you MUST remove it before you resume the session.  Just add \-r to the end of the original command.
+\-r Tells crunch to resume generating words from where it left off.  \-r only works if you use \-o.  You must use the same command as the original command used to generate the words.  The only exception to this is the \-s option.  If your original command used the \-s option you MUST remove it before you resume the session.  Just add \-r to the end of the original command.
 .HP
 \-s startblock
 .br
@@ -86,7 +86,7 @@ Specifies a starting string, eg: 03god22fs
 .HP
 \-t @,%^
 .br
-Specifies a pattern, eg: @@god@@@@ where the only the @'s, ,'s, %'s, and ^'s will change.
+Specifies a pattern, eg: @@god@@@@ where only the @'s, ,'s, %'s, and ^'s will change.
 .br
 @ will insert lower case characters
 .br
@@ -135,13 +135,13 @@ Example 5
 .br
 crunch 8 8 \-f charset.lst mixalpha-numeric-all-space \-o wordlist.txt \-t @@dog@@@ \-s cbdogaaa
 .br
-crunch should generate a 8 character wordlist using the mixalpha-number-all-space character set from charset.lst and will write the wordlist to a file named wordlist.txt.  The file will start at cbdogaaa and end at "  dog   " 
+crunch should generate an 8 character wordlist using the mixalpha-numeric-all-space character set from charset.lst and will write the wordlist to a file named wordlist.txt.  The file will start at cbdogaaa and end at "  dog   " 
 .PP
 Example 6
 .br
 crunch 2 3 \-f charset.lst ualpha \-s BB
 .br
-crunch with start generating a wordlist at BB and end with ZZZ.  This is useful if you have to stop generating a wordlist in the middle.  Just do a tail wordlist.txt and set the \-s parameter to the next word in the sequence.  Be sure to rename the original wordlist BEFORE you begin as crunch will overwrite the existing wordlist.
+crunch will start generating a wordlist at BB and end with ZZZ.  This is useful if you have to stop generating a wordlist in the middle.  Just do a tail wordlist.txt and set the \-s parameter to the next word in the sequence.  Be sure to rename the original wordlist BEFORE you begin as crunch will overwrite the existing wordlist.
 .PP
 Example 7
 .br
@@ -223,7 +223,7 @@ Example 13
 .br
 crunch 4 4  + + 123 + \-t %%@^
 .br
-the plus sign (+) is a place holder so you can specify a character set for the character type.  crunch will use the default character set for the character type when crunch encounters a + (plus sign) on the command line.  You must either specify values for each character type or use the plus sign.  I.E. if you have two characters types you MUST either specify values for each type or use a plus sign.  So in this example the character sets will be:
+the plus sign (+) is a place holder so you can specify a character set for the character type.  crunch will use the default character set for the character type when crunch encounters a + (plus sign) on the command line.  You must either specify values for each character type or use the plus sign.  I.E. if you have two character types you MUST either specify values for each type or use a plus sign.  So in this example the character sets will be:
 .br
 abcdefghijklmnopqrstuvwxyz
 .br
@@ -265,7 +265,7 @@ Example 15
 .br
 crunch 7 7 \-t p@ss,%^ \-l a@aaaaa
 .br
-crunch will now treat the @ symbol as a literal character and not replace the character with a uppercase letter.
+crunch will now treat the @ symbol as a literal character and not replace the character with an uppercase letter.
 .br
 this will generate
 .br
@@ -291,7 +291,7 @@ Example 17
 .br
 crunch 5 5 \-d 2@ \-t @@@%%
 .br
-crunch will generate 5 character strings staring with aab00 and ending at zzy99.  Notice that aaa and zzz are not present.
+crunch will generate 5 character strings starting with aab00 and ending at zzy99.  Notice that aaa and zzz are not present.
 .PP
 Example 18
 .br
@@ -303,7 +303,7 @@ Example 19
 .br
 crunch 8 8 \-d 2@
 .br
-crunch will gernerate 8 characters that limit the same number of lower case characters to 2.  Crunch will start at aabaabaa and end at zzyzzyzz.
+crunch will generate 8 characters that limit the same number of lower case characters to 2.  Crunch will start at aabaabaa and end at zzyzzyzz.
 .PP
 Example 20
 .br
@@ -322,7 +322,7 @@ crunch 10 10 12345 \-\-stdout | airolib-ng testdb \-import passwd \-
 .PP
 2. I have added hex-lower (0123456789abcdef) and hex-upper (0123456789ABCDEF) to charset.lst.
 .PP
-3. Several people have requested that I add support for the space character to crunch.  crunch has always supported the space character on the command line and in the charset.lst.  To add a space on the command line you must escape it using the / character.  See example 3 for the syntax.  You may need to escape other characters like ! or # depending on your operating system.
+3. Several people have requested that I add support for the space character to crunch.  crunch has always supported the space character on the command line and in the charset.lst.  To add a space on the command line you must escape it using the \\ character.  See example 3 for the syntax.  You may need to escape other characters like ! or # depending on your operating system.
 .PP
 4. Starting in 2.7 if you are generating a file then every 10 seconds you will
 receive the % done.
@@ -331,7 +331,7 @@ receive the % done.
 .PP
 6. Some output is missing.  A file didn't get generated.
 .br
-The mostly explaination is you ran out of disk space.  If you have verified you have plenty of disk space then the problem is most likely the filename begins with a period.  In Linux filenames that begin with a period are hidden.  To view them do a ls \-l .*
+The most likely explanation is you ran out of disk space.  If you have verified you have plenty of disk space then the problem is most likely the filename begins with a period.  In Linux filenames that begin with a period are hidden.  To view them do a ls \-l .*
 .PP
 7. Crunch says The maximum and minimum length should be the same size as the pattern you specified, however the length is set correctly.
 .br
